@@ -23,3 +23,12 @@ CREATE TABLE IF NOT EXISTS inquiry (
   assignee TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
+
+-- 학생 질문과 완성된 AI 답변을 소유자가 확인한다. 학생 이름이나 연락처는 받지 않는다.
+CREATE TABLE IF NOT EXISTS qa_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  question TEXT NOT NULL,
+  answer TEXT NOT NULL,
+  sources TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL
+);
