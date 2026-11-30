@@ -23,7 +23,7 @@
 @theme static {
   /* --- families ------------------------------------------------------------------ */
   --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-  --font-display: var(--font-body);
+  --font-display: Georgia, "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: var(--font-body);
 

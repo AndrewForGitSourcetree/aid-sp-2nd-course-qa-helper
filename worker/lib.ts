@@ -1,7 +1,7 @@
 // 템플릿 공통 Worker 도구. 템플릿마다 그대로 복사해 쓴다(템플릿은 서로 import 하지 않는다).
 import type { Context, MiddlewareHandler } from "hono";
 
-export type Bindings = { DB: D1Database; ASSETS: Fetcher; ADMIN_TOKEN?: string };
+export type Bindings = { DB: D1Database; ASSETS: Fetcher; ADMIN_TOKEN?: string; BAZE_API_KEY?: string; BAZE_API_BASE?: string };
 
 /** 문자열만 받고, 앞뒤 공백을 자르고, 길이를 제한한다. 문자열이 아니면 "". */
 export const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -12,7 +12,7 @@ export const intIn = (v: unknown, min: number, max: number, fallback: number) =>
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export const bad = (c: Context, message: string, status: 400 | 403 | 404 | 409 | 429 = 400) => c.json({ error: message }, status);
+export const bad = (c: Context, message: string, status: 400 | 403 | 404 | 409 | 429 | 503 = 400) => c.json({ error: message }, status);
 
 /**
  * 서버 오류를 로그 한 덩어리로: 메시지와 stack, 그리고 cause 를 다섯 단계까지. 미리보기의
